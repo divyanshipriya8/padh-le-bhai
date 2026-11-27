@@ -1,105 +1,28 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html>
 <head>
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PadhLeBhai - By Divyanshi</title>
+<title>PadhLeBhai</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
-body{background:#0f0f0f;color:#fff;padding:14px;padding-bottom:80px}
-.top{background:linear-gradient(135deg,#a3e635,#22c55e);color:#000;padding:20px;border-radius:18px;text-align:center}
-.top h1{font-size:28px}
-.top p{font-size:13px;margin-top:4px;font-weight:600}
-.box{background:#1c1c1c;padding:16px;border-radius:16px;margin-top:14px}
-.box h3{font-size:16px;margin-bottom:10px}
-select{width:100%;padding:13px;background:#2a2a2a;color:#fff;border:none;border-radius:12px;font-size:15px;outline:none}
-.row{display:flex;gap:8px;margin-top:10px}
-.row button{flex:1;padding:11px;border:none;border-radius:12px;font-weight:700;cursor:pointer;background:#2a2a2a;color:#fff}
-.row button.active{background:#a3e635;color:#000}
-.task{background:#1c1c1c;border-left:5px solid #a3e635;padding:15px;border-radius:14px;margin-top:12px}
-.task b{font-size:16px}
-.task p{font-size:13px;color:#aaa;margin:6px 0 10px}
-.task button{width:100%;padding:12px;background:#a3e635;border:none;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer}
-.done{opacity:0.5}
-.done b{text-decoration:line-through}
-.count{font-size:13px;color:#a3e635;margin-top:10px;font-weight:700}
-.footer{text-align:center;color:#666;font-size:12px;margin-top:20px}
+body{background:#000;color:#fff;font-family:Arial;padding:20px;text-align:center}
+h1{color:#a3e635;font-size:30px}
+.box{background:#1c1c1c;padding:20px;border-radius:15px;margin-top:20px}
+button{background:#a3e635;padding:15px;width:100%;border:none;border-radius:10px;font-weight:bold;font-size:16px;margin-top:10px}
 </style>
 </head>
 <body>
-
-<div class="top">
 <h1>📚 PadhLeBhai</h1>
 <p>Confuse Mat Ho, Bas Padh Le Bhai!</p>
-<p>By Divyanshi Priya ❤️</p>
-</div>
-
+<p>By Divyanshi Priya</p>
 <div class="box">
-<h3>1. Class Chuno</h3>
-<select id="myClass" onchange="show()">
-<option value="10">Class 10</option>
-<option value="9">Class 9</option>
-<option value="8">Class 8</option>
-</select>
-<h3 style="margin-top:14px">2. Subject Chuno</h3>
-<div class="row" id="subBtns">
-<button class="active" onclick="setSub('All',this)">All</button>
-<button onclick="setSub('Maths',this)">Maths</button>
-<button onclick="setSub('Science',this)">Science</button>
-<button onclick="setSub('SST',this)">SST</button>
+<h3>Class 10 - Maths</h3>
+<p>Real Numbers - 30 min</p>
+<button onclick="alert('Shabash! Ho Gaya 🎉')">✅ Ho Gaya</button>
 </div>
-<p class="count" id="count"></p>
+<div class="box">
+<h3>Class 10 - Science</h3>
+<p>Light - 40 min</p>
+<button onclick="alert('Shabash! Ho Gaya 🎉')">✅ Ho Gaya</button>
 </div>
-
-<div id="list"></div>
-<div class="footer">Made with ❤️ for Students | NCERT Based</div>
-
-<script>
-let curSub = 'All';
-let tasks = [
-{cls:'10',sub:'Maths',topic:'Real Numbers - Euclid Division',time:'30 min'},
-{cls:'10',sub:'Maths',topic:'Polynomials - Zeroes',time:'35 min'},
-{cls:'10',sub:'Science',topic:'Light - Reflection & Refraction',time:'40 min'},
-{cls:'10',sub:'Science',topic:'Chemical Reactions',time:'30 min'},
-{cls:'10',sub:'SST',topic:'Nationalism in India',time:'25 min'},
-{cls:'9',sub:'Maths',topic:'Number Systems',time:'30 min'},
-{cls:'9',sub:'Science',topic:'Matter in Our Surroundings',time:'35 min'},
-{cls:'9',sub:'SST',topic:'French Revolution',time:'30 min'},
-{cls:'8',sub:'Maths',topic:'Rational Numbers',time:'30 min'},
-{cls:'8',sub:'Science',topic:'Crop Production',time:'30 min'},
-{cls:'8',sub:'SST',topic:'How When and Where',time:'25 min'},
-];
-
-function setSub(s,btn){
-curSub=s;
-let btns=document.querySelectorAll('#subBtns button');
-btns.forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-show();
-}
-
-function show(){
-let fc=document.getElementById('myClass').value;
-let html='';
-let c=0;
-for(let t of tasks){
-if(t.cls==fc && (curSub=='All' || t.sub==curSub)){
-c++;
-html+=`<div class="task" id="t${c}"><b>${t.sub} - ${t.topic}</b><p>⏱️ Time: ${t.time} | NCERT Verified ✅</p><button onclick="doneTask(this)">✅ Ho Gaya, Next!</button></div>`;
-}
-}
-if(c==0) html='<div class="box">Koi task nahi mila!</div>';
-document.getElementById('count').innerText = 'Class '+fc+' | '+curSub+' | Total '+c+' Tasks';
-document.getElementById('list').innerHTML=html;
-}
-function doneTask(btn){
-let card=btn.parentElement;
-card.classList.add('done');
-btn.innerText='🎉 Shabash! Done Ho Gaya!';
-btn.style.background='#22c55e';
-alert('Shabash Bhai! Ek aur complete 🎉🔥');
-}
-show();
-</script>
 </body>
 </html>
