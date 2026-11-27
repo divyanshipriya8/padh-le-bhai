@@ -1,135 +1,61 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RozgarDundho - Rohtas Ki Local Jobs | Divyanshi</title>
+<title>PadhLeBhai</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#121212;background:radial-gradient(circle at top,#2a1a3a 0%,#121212 60%);min-height:100vh;padding:14px;color:#e5e7eb}
-.header{background:#1f1f1f;border:1px solid #333;padding:20px;border-radius:18px;text-align:center}
-.header h1{font-size:30px;color:#fbbf24}
-.header p{font-size:13px;margin-top:6px;color:#a3a3a3;line-height:1.5}
-.card{background:#1e1e1e;border:1px solid #2e2e2e;padding:15px;border-radius:16px;margin-top:13px}
-.card h3{color:#fde68a}
-input,select{width:100%;padding:12px;margin:6px 0;background:#2a2a2a;border:1.5px solid #3a3a3a;border-radius:10px;font-size:15px;color:white;outline:none}
-input::placeholder{color:#888}
-.btn{width:100%;padding:12px;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;color:#111;background:#fbbf24;margin-top:8px}
-.filter{display:flex;gap:8px}.filter select{flex:1}
-.job{background:#1e1e1e;border:1px solid #333;border-left:5px solid #22c55e;border-radius:14px;margin-top:12px;padding:15px}
-.job.full{border-left-color:#ef4444}
-.badge{display:inline-block;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:bold;color:white}
-.open{background:#16a34a}.closed{background:#dc2626}
-.seats{font-size:13px;font-weight:bold;margin:6px 0;color:#d4d4d4}
-.bar{height:9px;background:#333;border-radius:20px;overflow:hidden}
-.fill{height:100%;background:#22c55e}.fill.fullbar{background:#ef4444}
-.small{font-size:13px;color:#a3a3a3;margin:4px 0}
-.actions{display:flex;gap:8px;margin-top:10px}
-.actions a,.actions button{flex:1;text-align:center;text-decoration:none;padding:11px;border-radius:10px;font-size:14px;font-weight:bold;color:white;border:none;cursor:pointer}
-.call{background:#1d4ed8}.wa{background:#15803d}.apply{background:#16a34a}.apply:disabled{background:#444;color:#999;cursor:not-allowed}
-.footer{text-align:center;font-size:12px;color:#777;margin:20px 0}
-label{font-size:13px;color:#d4d4d4}
+body{background:#121212;color:white;font-family:Arial;padding:15px}
+.header{background:#1e1e1e;padding:20px;border-radius:15px;text-align:center;border:1px solid #333}
+.header h1{color:#a3e635}
+.card{background:#1e1e1e;padding:15px;border-radius:15px;margin-top:12px;border:1px solid #333}
+select{width:100%;padding:12px;margin:6px 0;background:#2a2a2a;color:white;border:1px solid #444;border-radius:10px}
+.task{background:#1e1e1e;border:1px solid #333;border-left:5px solid #a3e635;padding:14px;border-radius:12px;margin-top:12px}
+button{width:100%;padding:12px;border:none;border-radius:10px;background:#a3e635;font-weight:bold;font-size:15px;margin-top:8px;cursor:pointer}
+.small{font-size:13px;color:#aaa;margin:4px 0}
 </style>
 </head>
 <body>
+
 <div class="header">
-<h1>💼 RozgarDundho</h1>
-<p><b style="color:white">Rozgar Dundhna Hai? To Yahi Milega!</b><br>Rohtas ki Local Jobs - Dukaan, Coaching, Parlour, Cyber Cafe<br>Seat Full = Apply Band! Koi Extra Nahi.<br>Made by Divyanshi Priya ✨</p>
+<h1>📚 PadhLeBhai</h1>
+<p>Confuse Mat Ho, Bas Padh Le Bhai!<br>By Divyanshi Priya</p>
 </div>
 
 <div class="card">
-<h3>➕ Job Post Karo (Owner)</h3>
-<input id="shop" placeholder="Shop ka Naam - Ex: Sharma Cyber Cafe">
-<input id="post" placeholder="Kaam Kya Hai? - Ex: Computer Operator">
-<input id="phone" placeholder="Phone - 10 digit">
-<div class="filter">
-<select id="locality"><option value="">Locality</option><option>Sasaram</option><option>Dehri</option><option>Bikramganj</option><option>Nokha</option><option>Chenari</option></select>
-<select id="field"><option value="">Field Chuno</option><option>Shop / Counter</option><option>Coaching / Teaching</option><option>Cyber Cafe</option><option>Beauty Parlour</option><option>Delivery</option><option>Computer Work</option><option>Other</option></select>
-</div>
-<div class="filter">
-<input id="salary" type="number" placeholder="Salary / Month - Ex: 8000">
-<input id="totalSeats" type="number" placeholder="Total Seats - Ex: 2">
-</div>
-<button class="btn" onclick="addJob()">Job Post Karo ✅</button>
-</div>
-
-<div class="card">
-<h3>🔍 Rozgar Dundho</h3>
-<div class="filter">
-<select id="fLocality" onchange="render()"><option value="">Sab Locality</option><option>Sasaram</option><option>Dehri</option><option>Bikramganj</option><option>Nokha</option><option>Chenari</option></select>
-<select id="fField" onchange="render()"><option value="">Sab Field</option><option>Shop / Counter</option><option>Coaching / Teaching</option><option>Cyber Cafe</option><option>Beauty Parlour</option><option>Delivery</option><option>Computer Work</option><option>Other</option></select>
-</div>
-<label><input type="checkbox" id="onlyOpen" onchange="render()" style="width:auto"> Sirf Khali Seat Wali Job Dikhao</label>
+<h3>Class Chuno</h3>
+<select id="fClass" onchange="show()">
+<option value="10">Class 10</option>
+<option value="8">Class 8</option>
+<option value="9">Class 9</option>
+</select>
+<p class="small" id="count"></p>
 </div>
 
 <div id="list"></div>
-<p class="footer">RozgarDundho • Rohtas, Bihar • By Divyanshi Priya<br>Dark Mode 🌙 - Aankhon Ko Aaram!</p>
 
 <script>
-let jobs = JSON.parse(localStorage.getItem('rozgardundho')||'[]');
-if(jobs.length===0){
-jobs=[
-{shop:"Sharma Cyber Cafe",post:"Computer Operator",phone:"9876543210",locality:"Sasaram",field:"Cyber Cafe",salary:8000,total:2,filled:2,waiting:3},
-{shop:"Priya Beauty Parlour",post:"Helper - Parlour",phone:"9123456789",locality:"Dehri",field:"Beauty Parlour",salary:7000,total:3,filled:1,waiting:0},
-{shop:"Gupta Coaching",post:"Maths Teacher",phone:"9988776655",locality:"Sasaram",field:"Coaching / Teaching",salary:12000,total:1,filled:0,waiting:0}
+var tasks = [
+{class:"10",subject:"Maths",topic:"Real Numbers - HCF / LCM",time:"30 min",tip:"Sirf NCERT ke Example karo"},
+{class:"10",subject:"Science",topic:"Light - Reflection",time:"40 min",tip:"Diagram bina dekhe banao"},
+{class:"10",subject:"Hindi",topic:"Surdas ke Pad",time:"25 min",tip:"Ek baar padh ke khud se likh ke dekho"},
+{class:"8",subject:"Maths",topic:"Rational Numbers",time:"30 min",tip:"Daily 10 sums karo"}
 ];
-save();
+
+function show(){
+var fc = document.getElementById("fClass").value;
+var html = "";
+var c = 0;
+for(var i=0;i<tasks.length;i++){
+if(tasks[i].class == fc){
+c++;
+html += '<div class="task"><b>'+tasks[i].subject+' - '+tasks[i].topic+'</b><p class="small">Time: '+tasks[i].time+' | NCERT Verified ✓</p><p class="small">💡 Tip: '+tasks[i].tip+'</p><p class="small" style="color:#f87171">❌ Compare mat karo, yehi kaafi hai!</p><button onclick="alert(\'Shabash! Ek task done 🎉\')">✅ Ho Gaya - Done Karo</button></div>';
 }
-function save(){localStorage.setItem('rozgardundho',JSON.stringify(jobs));}
-function addJob(){
-let shop=document.getElementById('shop').value.trim();
-let post=document.getElementById('post').value.trim();
-let phone=document.getElementById('phone').value.trim();
-let locality=document.getElementById('locality').value;
-let field=document.getElementById('field').value;
-let salary=Number(document.getElementById('salary').value)||0;
-let total=Number(document.getElementById('totalSeats').value)||0;
-if(!shop||!post||!phone||!locality||!field||!total){alert('Saare fields bharo!');return;}
-jobs.unshift({shop,post,phone,locality,field,salary,total,filled:0,waiting:0});
-save();render();alert('Job Post Ho Gayi 🎉 - RozgarDundho me!');
 }
-function apply(i){
-let j=jobs[i];
-if(j.filled>=j.total){ j.waiting++; save(); render(); alert('Seat Full hai! Waiting List No: '+j.waiting); return; }
-j.filled++; save(); render();
-alert('Congrats! Apply ho gaya ✅');
+document.getElementById("count").innerHTML = "Class "+fc+" ke liye "+c+" tasks mile";
+document.getElementById("list").innerHTML = html;
 }
-function delJob(i){if(confirm('Delete?')){jobs.splice(i,1);save();render();}}
-function render(){
-let fl=document.getElementById('fLocality').value;
-let ff=document.getElementById('fField').value;
-let only=document.getElementById('onlyOpen').checked;
-let filtered=jobs.filter(j=>{
-if(fl && j.locality!==fl) return false;
-if(ff && j.field!==ff) return false;
-if(only && j.filled>=j.total) return false;
-return true;
-});
-let html='';
-if(filtered.length===0) html='<div class="card" style="text-align:center">Koi kaam nahi mila 😔</div>';
-filtered.forEach(j=>{
-let idx=jobs.indexOf(j);
-let isFull=j.filled>=j.total;
-let left=j.total-j.filled;
-let pct=Math.round((j.filled/j.total)*100);
-html+=`<div class="job ${isFull?'full':''}">
-<div style="display:flex;justify-content:space-between"><b style="font-size:17px;color:white">${j.post}</b><span class="badge ${isFull?'closed':'open'}">${isFull?'❌ SEAT FULL':'✅ '+left+' SEAT KHALI'}</span></div>
-<p class="small">🏪 ${j.shop} • 📍 ${j.locality} • 🏷️ ${j.field}</p>
-<p style="font-size:20px;font-weight:bold;color:#fbbf24">₹${j.salary} <span style="font-size:13px;color:#a3a3a3">/month</span></p>
-<p class="seats">Seats: ${j.filled} / ${j.total} bhari ${isFull?`• Waiting: ${j.waiting} log`:''}</p>
-<div class="bar"><div class="fill ${isFull?'fullbar':''}" style="width:${pct}%"></div></div>
-<div class="actions">
-<button class="apply" ${isFull?'disabled':''} onclick="apply(${idx})">${isFull?'Seat Full - Waiting Me Judo':'Apply Karo'}</button>
-<a class="wa" href="https://wa.me/91${j.phone}?text=${encodeURIComponent('Namaste! RozgarDundho se job dekhi - '+j.post)}">WhatsApp</a>
-<a class="call" href="tel:+91${j.phone}">Call</a>
-</div>
-${isFull?'<p style="font-size:12px;color:#fca5a5;margin-top:6px">⚠️ Seat Full hai, extra apply nahi hoga.</p>':''}
-<button onclick="delJob(${idx})" style="margin-top:8px;padding:6px 12px;border:none;background:#333;color:#ccc;border-radius:20px;cursor:pointer;font-size:12px">Delete</button>
-</div>`;
-});
-document.getElementById('list').innerHTML=`<div class="card"><b style="color:white">${filtered.length} Rozgar Mile</b></div>`+html;
-}
-render();
+show();
 </script>
 </body>
 </html>
