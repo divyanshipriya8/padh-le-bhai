@@ -1,59 +1,103 @@
 <!DOCTYPE html>
-<html>
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PadhLeBhai</title>
+<title>PadhLeBhai - By Divyanshi</title>
 <style>
-body{background:#121212;color:white;font-family:Arial;padding:15px}
-.header{background:#1e1e1e;padding:20px;border-radius:15px;text-align:center;border:1px solid #333}
-.header h1{color:#a3e635}
-.card{background:#1e1e1e;padding:15px;border-radius:15px;margin-top:12px;border:1px solid #333}
-select{width:100%;padding:12px;margin:6px 0;background:#2a2a2a;color:white;border:1px solid #444;border-radius:10px}
-.task{background:#1e1e1e;border:1px solid #333;border-left:5px solid #a3e635;padding:14px;border-radius:12px;margin-top:12px}
-button{width:100%;padding:12px;border:none;border-radius:10px;background:#a3e635;font-weight:bold;font-size:15px;margin-top:8px;cursor:pointer}
-.small{font-size:13px;color:#aaa;margin:4px 0}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#0f0f0f;color:#fff;padding:14px;padding-bottom:80px}
+.top{background:linear-gradient(135deg,#a3e635,#22c55e);color:#000;padding:20px;border-radius:18px;text-align:center}
+.top h1{font-size:28px}
+.top p{font-size:13px;margin-top:4px;font-weight:600}
+.box{background:#1c1c1c;padding:16px;border-radius:16px;margin-top:14px}
+.box h3{font-size:16px;margin-bottom:10px}
+select{width:100%;padding:13px;background:#2a2a2a;color:#fff;border:none;border-radius:12px;font-size:15px;outline:none}
+.row{display:flex;gap:8px;margin-top:10px}
+.row button{flex:1;padding:11px;border:none;border-radius:12px;font-weight:700;cursor:pointer;background:#2a2a2a;color:#fff}
+.row button.active{background:#a3e635;color:#000}
+.task{background:#1c1c1c;border-left:5px solid #a3e635;padding:15px;border-radius:14px;margin-top:12px}
+.task b{font-size:16px}
+.task p{font-size:13px;color:#aaa;margin:6px 0 10px}
+.task button{width:100%;padding:12px;background:#a3e635;border:none;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer}
+.done{opacity:0.5}
+.done b{text-decoration:line-through}
+.count{font-size:13px;color:#a3e635;margin-top:10px;font-weight:700}
+.footer{text-align:center;color:#666;font-size:12px;margin-top:20px}
 </style>
 </head>
 <body>
 
-<div class="header">
+<div class="top">
 <h1>📚 PadhLeBhai</h1>
-<p>Confuse Mat Ho, Bas Padh Le Bhai!<br>By Divyanshi Priya</p>
+<p>Confuse Mat Ho, Bas Padh Le Bhai!</p>
+<p>By Divyanshi Priya ❤️</p>
 </div>
 
-<div class="card">
-<h3>Class Chuno</h3>
-<select id="fClass" onchange="show()">
+<div class="box">
+<h3>1. Class Chuno</h3>
+<select id="myClass" onchange="show()">
 <option value="10">Class 10</option>
-<option value="8">Class 8</option>
 <option value="9">Class 9</option>
+<option value="8">Class 8</option>
 </select>
-<p class="small" id="count"></p>
+<h3 style="margin-top:14px">2. Subject Chuno</h3>
+<div class="row" id="subBtns">
+<button class="active" onclick="setSub('All',this)">All</button>
+<button onclick="setSub('Maths',this)">Maths</button>
+<button onclick="setSub('Science',this)">Science</button>
+<button onclick="setSub('SST',this)">SST</button>
+</div>
+<p class="count" id="count"></p>
 </div>
 
 <div id="list"></div>
+<div class="footer">Made with ❤️ for Students | NCERT Based</div>
 
 <script>
-var tasks = [
-{class:"10",subject:"Maths",topic:"Real Numbers - HCF / LCM",time:"30 min",tip:"Sirf NCERT ke Example karo"},
-{class:"10",subject:"Science",topic:"Light - Reflection",time:"40 min",tip:"Diagram bina dekhe banao"},
-{class:"10",subject:"Hindi",topic:"Surdas ke Pad",time:"25 min",tip:"Ek baar padh ke khud se likh ke dekho"},
-{class:"8",subject:"Maths",topic:"Rational Numbers",time:"30 min",tip:"Daily 10 sums karo"}
+let curSub = 'All';
+let tasks = [
+{cls:'10',sub:'Maths',topic:'Real Numbers - Euclid Division',time:'30 min'},
+{cls:'10',sub:'Maths',topic:'Polynomials - Zeroes',time:'35 min'},
+{cls:'10',sub:'Science',topic:'Light - Reflection & Refraction',time:'40 min'},
+{cls:'10',sub:'Science',topic:'Chemical Reactions',time:'30 min'},
+{cls:'10',sub:'SST',topic:'Nationalism in India',time:'25 min'},
+{cls:'9',sub:'Maths',topic:'Number Systems',time:'30 min'},
+{cls:'9',sub:'Science',topic:'Matter in Our Surroundings',time:'35 min'},
+{cls:'9',sub:'SST',topic:'French Revolution',time:'30 min'},
+{cls:'8',sub:'Maths',topic:'Rational Numbers',time:'30 min'},
+{cls:'8',sub:'Science',topic:'Crop Production',time:'30 min'},
+{cls:'8',sub:'SST',topic:'How When and Where',time:'25 min'},
 ];
 
+function setSub(s,btn){
+curSub=s;
+let btns=document.querySelectorAll('#subBtns button');
+btns.forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+show();
+}
+
 function show(){
-var fc = document.getElementById("fClass").value;
-var html = "";
-var c = 0;
-for(var i=0;i<tasks.length;i++){
-if(tasks[i].class == fc){
+let fc=document.getElementById('myClass').value;
+let html='';
+let c=0;
+for(let t of tasks){
+if(t.cls==fc && (curSub=='All' || t.sub==curSub)){
 c++;
-html += '<div class="task"><b>'+tasks[i].subject+' - '+tasks[i].topic+'</b><p class="small">Time: '+tasks[i].time+' | NCERT Verified ✓</p><p class="small">💡 Tip: '+tasks[i].tip+'</p><p class="small" style="color:#f87171">❌ Compare mat karo, yehi kaafi hai!</p><button onclick="alert(\'Shabash! Ek task done 🎉\')">✅ Ho Gaya - Done Karo</button></div>';
+html+=`<div class="task" id="t${c}"><b>${t.sub} - ${t.topic}</b><p>⏱️ Time: ${t.time} | NCERT Verified ✅</p><button onclick="doneTask(this)">✅ Ho Gaya, Next!</button></div>`;
 }
 }
-document.getElementById("count").innerHTML = "Class "+fc+" ke liye "+c+" tasks mile";
-document.getElementById("list").innerHTML = html;
+if(c==0) html='<div class="box">Koi task nahi mila!</div>';
+document.getElementById('count').innerText = 'Class '+fc+' | '+curSub+' | Total '+c+' Tasks';
+document.getElementById('list').innerHTML=html;
+}
+function doneTask(btn){
+let card=btn.parentElement;
+card.classList.add('done');
+btn.innerText='🎉 Shabash! Done Ho Gaya!';
+btn.style.background='#22c55e';
+alert('Shabash Bhai! Ek aur complete 🎉🔥');
 }
 show();
 </script>
