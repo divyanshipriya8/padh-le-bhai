@@ -1,22 +1,30 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PadhLeBhai - All Boards All Subjects</title>
+<title>PadhLeBhai - All Boards, All Subjects</title>
 <style>
-body{background:#000;color:#fff;font-family:Arial;padding:15px;text-align:center}
-h1{color:#a3e635;font-size:32px}
-select{width:100%;padding:14px;border-radius:12px;font-weight:bold;background:#a3e635;margin:8px 0;font-size:16px}
+*{box-sizing:border-box}
+body{background:#000;color:#fff;font-family:'Segoe UI',Arial;padding:15px;text-align:center;margin:0}
+h1{color:#FFD84D;font-size:34px;margin:18px 0 6px}
+.tagline{color:#D6D6D6;margin:0 0 16px}
+select{width:100%;padding:14px;border-radius:12px;font-weight:bold;background:#FFD84D;color:#000;border:none;margin:8px 0;font-size:16px}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin:12px 0;padding-bottom:5px}
-.tabs button{background:#222;color:#fff;border:none;padding:10px 16px;border-radius:20px;white-space:nowrap}
-.tabs button.active{background:#a3e635;color:#000;font-weight:bold}
-.card{background:#1a1a1a;padding:16px;border-radius:16px;margin-bottom:12px;text-align:left}
-.card button{width:100%;background:#a3e635;border:none;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px}
+.tabs button{background:#1F1F1F;color:#fff;border:1px solid #3A3A3A;padding:10px 16px;border-radius:20px;white-space:nowrap;cursor:pointer;font-size:14px}
+.tabs button.active{background:#FFD84D;color:#000;font-weight:bold;border-color:#FFD84D}
+.card{background:linear-gradient(135deg,#1A1A1A,#2A2100);border:1px solid #4A3D00;padding:16px;border-radius:16px;margin-bottom:12px;text-align:left}
+.card h3{color:#FFD84D;margin:0}
+.card p{color:#EDEDED}
+.card button{width:100%;background:#FFD84D;color:#000;border:none;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px;cursor:pointer;font-size:15px}
+.card button.done{background:#16A34A;color:#fff}
+.path{text-align:left;color:#BDBDBD}
+footer{color:#8A8A8A;font-size:13px;margin:22px 0}
 </style>
 </head>
 <body>
 <h1>📚 PadhLeBhai</h1>
-<p>Confuse Mat Ho, Bas Padh Le Bhai! | By Divyanshi Priya</p>
+<p class="tagline">Do Not Get Confused, Just Start Studying! | By Divyanshi Priya</p>
 
 <select id="board" onchange="render()">
 <option>Bihar Board - BSEB</option>
@@ -45,13 +53,20 @@ select{width:100%;padding:14px;border-radius:12px;font-weight:bold;background:#a
 
 <div class="tabs" id="tabs"></div>
 <div id="list"></div>
+<footer>PadhLeBhai • Free study planner for every board • By Divyanshi Priya</footer>
 
 <script>
 let S={"Class 6":["Maths","Science","Hindi","English","SST","Sanskrit"],"Class 7":["Maths","Science","Hindi","English","SST","Sanskrit"],"Class 8":["Maths","Science","Hindi","English","SST","Sanskrit","Computer"],"Class 9":["Maths","Science","SST","Hindi","English","Sanskrit"],"Class 10":["Maths","Science","Social Science","Hindi","English","Sanskrit","Computer"],"Class 11":["Physics","Chemistry","Maths","Biology","English","Hindi","History","Political Science","Economics","Accountancy"],"Class 12":["Physics","Chemistry","Maths","Biology","English","Hindi","History","Geography","Political Science","Economics","Accountancy","Business Studies"]};
-let C={"Maths":["Real Numbers - 30 min","Polynomials - 40 min","Triangles - 45 min","Trigonometry - 35 min"],"Science":["Light - 40 min","Electricity - 45 min","Chemical Reactions - 30 min"],"Social Science":["Nationalism - 40 min","Resources - 30 min"],"Physics":["Light - 40 min","Electricity - 50 min"],"Chemistry":["Chemical Reactions - 30 min","Acids Bases - 40 min"],"Biology":["Life Processes - 40 min"],"English":["First Flight Ch-1 - 20 min","Grammar - 30 min"],"Hindi":["Kshitij Ch-1 - 25 min","Vyakaran - 30 min"],"History":["Nationalism - 40 min"],"Geography":["Resources - 30 min"],"Political Science":["Power Sharing - 25 min"],"Economics":["Ch-1 - 30 min"],"Accountancy":["Ch-1 - 40 min"],"Business Studies":["Ch-1 - 30 min"],"SST":["History Ch-1 - 30 min","Geography Ch-1 - 25 min"],"Sanskrit":["Path 1 - 20 min"],"Computer":["Basics - 20 min"]};
+let C={"Maths":["Real Numbers - 30 min","Polynomials - 40 min","Triangles - 45 min","Trigonometry - 35 min"],"Science":["Light - 40 min","Electricity - 45 min","Chemical Reactions - 30 min"],"Social Science":["Nationalism - 40 min","Resources - 30 min"],"Physics":["Light - 40 min","Electricity - 50 min"],"Chemistry":["Chemical Reactions - 30 min","Acids and Bases - 40 min"],"Biology":["Life Processes - 40 min"],"English":["First Flight Chapter 1 - 20 min","Grammar - 30 min"],"Hindi":["Kshitij Chapter 1 - 25 min","Grammar - 30 min"],"History":["Nationalism - 40 min"],"Geography":["Resources - 30 min"],"Political Science":["Power Sharing - 25 min"],"Economics":["Chapter 1 - 30 min"],"Accountancy":["Chapter 1 - 40 min"],"Business Studies":["Chapter 1 - 30 min"],"SST":["History Chapter 1 - 30 min","Geography Chapter 1 - 25 min"],"Sanskrit":["Lesson 1 - 20 min"],"Computer":["Basics - 20 min"]};
 let cur="Maths";
 function setCls(){cur=S[document.getElementById('cls').value][0];render();}
-function render(){let cl=document.getElementById('cls').value,bo=document.getElementById('board').value;let t=document.getElementById('tabs');t.innerHTML="";S[cl].forEach(s=>{let b=document.createElement('button');b.innerText=s;if(s==cur)b.className='active';b.onclick=()=>{cur=s;render()};t.appendChild(b)});let ch=C[cur]||["Chapter 1 - 30 min","Chapter 2 - 35 min","Chapter 3 - 40 min"];document.getElementById('list').innerHTML=`<p style="text-align:left;color:#aaa">📍 ${bo} | ${cl} | ${cur}</p>`+ch.map(x=>`<div class="card"><h3 style="color:#a3e635;margin:0">${cur}</h3><p>${x} | ${bo}</p><button onclick="this.innerText='✅ Ho Gaya - Shabash!';this.parentElement.style.opacity='0.6'">✅ Ho Gaya</button></div>`).join('');}
+function render(){
+let cl=document.getElementById('cls').value,bo=document.getElementById('board').value;
+let t=document.getElementById('tabs');t.innerHTML="";
+S[cl].forEach(s=>{let b=document.createElement('button');b.innerText=s;if(s==cur)b.className='active';b.onclick=()=>{cur=s;render()};t.appendChild(b)});
+let ch=C[cur]||["Chapter 1 - 30 min","Chapter 2 - 35 min","Chapter 3 - 40 min"];
+document.getElementById('list').innerHTML=`<p class="path">📍 ${bo} | ${cl} | ${cur}</p>`+ch.map(x=>`<div class="card"><h3>${cur}</h3><p>${x} | ${bo}</p><button onclick="this.innerText='✅ Done - Well Done!';this.className='done';this.parentElement.style.opacity='0.65'">✅ Mark as Done</button></div>`).join('');
+}
 render();
 </script>
 </body>
